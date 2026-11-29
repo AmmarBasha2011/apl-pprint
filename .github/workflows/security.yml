@@ -1,0 +1,58 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "41 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  bandit:
+    name: Bandit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install bandit
+      - name: Bandit (medium and above)
+        run: bandit -r . -ll -q
+
+  pip-audit:
+    name: pip-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - name: Audit the pip packages listed in apl-library.json
+        run: |
+          python - <<'PY'
+          import json, re
+          reqs = json.load(open("apl-library.json")).get("requires", [])
+          open("audit-requirements.txt", "w").write("\n".join(reqs) + "\n")
+          PY
+          if [ -s audit-requirements.txt ] && [ "$(tr -d '[:space:]' < audit-requirements.txt)" != "" ]; then
+            pip-audit -r audit-requirements.txt
+          else
+            echo "No pip requirements to audit"
+          fi
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
