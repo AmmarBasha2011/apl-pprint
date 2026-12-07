@@ -1,0 +1,50 @@
+{
+ "lib": "pprint",
+ "top": "pprint",
+ "roots": [
+  "pprint"
+ ],
+ "title": "مكتبة pprint للغة APL",
+ "funcs": 12,
+ "consts": 0,
+ "mods": [
+  "pprint"
+ ],
+ "dropped_syntax": [],
+ "dropped_unresolved": [],
+ "names_preserved": 2,
+ "names_added": 10,
+ "names_published_name_taken": [],
+ "func_items": {
+  "طباعة_ب": "pprint.pp",
+  "طباعة_بريتي_برينتير": "pprint.PrettyPrinter",
+  "طباعة_بريتي_برينتير_برينت": "pprint.PrettyPrinter.pprint",
+  "طباعة_بريتي_برينتير_بفورمات": "pprint.PrettyPrinter.pformat",
+  "طباعة_بريتي_برينتير_فورمات": "pprint.PrettyPrinter.format",
+  "طباعة_بريتي_برينتير_يسريدابل": "pprint.PrettyPrinter.isreadable",
+  "طباعة_بريتي_برينتير_يسريكورسيف": "pprint.PrettyPrinter.isrecursive",
+  "طباعة_جميلة": "pprint.pprint",
+  "طباعة_نص_جميل": "pprint.pformat",
+  "طباعة_سافيريبر": "pprint.saferepr",
+  "طباعة_يسريدابل": "pprint.isreadable",
+  "طباعة_يسريكورسيف": "pprint.isrecursive"
+ },
+ "const_items": {},
+ "environment": {
+  "python": "3.10.12",
+  "packages": {
+   "pprint": {
+    "distributions": null,
+    "paths": 12
+   }
+  }
+ },
+ "path_delta_by_root": {
+  "pprint": {
+   "added": 10,
+   "removed": 0
+  }
+ },
+ "words_before": 2,
+ "words_after": 12
+}
