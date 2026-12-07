@@ -63,3 +63,10 @@ def PPRINT_SUBSTITUTE(text):
     if not text:
         return text
     return _PPRINT_TOKEN.sub(_pprint_replace, text)
+
+# The language substitutes this library's words through PPRINT_PATTERN
+# (core/runner/inline_replacer.py compiles it directly), so the pattern has to
+# exist even though this file also ships PPRINT_SUBSTITUTE.
+PPRINT_PATTERN = r"(?<![\w.\u0600-\u06FF])(" + "|".join(
+    sorted((re.escape(word) for word in PPRINT_FUNCS), key=len, reverse=True)
+) + r")\s*\("
