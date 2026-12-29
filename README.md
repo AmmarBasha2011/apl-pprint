@@ -1,3 +1,5 @@
+Last updated: 2026-11-27
+
 # مكتبة pprint للغة APL
 
 كلمات عربية إضافية للغة APL (pprint).
